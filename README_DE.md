@@ -27,10 +27,10 @@ Nutzung auf eigenes Risiko.
 
 ## Dateien
 
-| Datei | Zweck |
-|---|---|
-| `win95-an.cmd` | SMB1-Client aktivieren, Registry-Werte setzen, Freigabe verbinden |
-| `win95-aus.cmd` | Alles zurück auf Windows-Standard, SMB1 komplett aus |
+| Datei           | Zweck                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------- |
+| `win95-an.cmd`  | SMB1-Client aktivieren, Registry-Werte setzen, Freigabe verbinden                                 |
+| `win95-aus.cmd` | Alles zurück auf Windows-Standard, SMB1 komplett aus                                              |
 | `checkliste.md` | Ablauf zum Abhaken: Ist-Zustand notieren, einschalten, Daten sichern, ausschalten, Rückbau prüfen |
 
 ## Anpassen
@@ -64,13 +64,13 @@ Nicht per Rechtsklick auf die `.cmd`-Datei starten - das läuft nicht zuverläss
 
 ## Was `win95-aus.cmd` setzt
 
-| Wert | Nach dem Rückbau |
-|---|---|
-| `EnablePlainTextPassword` | 0 |
-| `AllowInsecureGuestAuth` | gelöscht |
-| `LmCompatibilityLevel` | gelöscht |
-| SMB1 (Client und Server) | deaktiviert |
+| Wert                      | Nach dem Rückbau |
+| ------------------------- | ---------------- |
+| `EnablePlainTextPassword` | 0                |
+| `AllowInsecureGuestAuth`  | gelöscht         |
+| `LmCompatibilityLevel`    | gelöscht         |
+| SMB1 (Client und Server)  | deaktiviert      |
 
 ## Lizenz
 
-[Lizenz eintragen, z. B. MIT]
+MIT

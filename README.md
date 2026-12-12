@@ -29,10 +29,10 @@ Use at your own risk.
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `win95-an.cmd` | Enable SMB1 client, set registry values, connect the share ("an" = on) |
-| `win95-aus.cmd` | Reset everything to Windows defaults, disable SMB1 completely ("aus" = off) |
+| File            | Purpose                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| `win95-an.cmd`  | Enable SMB1 client, set registry values, connect the share ("an" = on)                           |
+| `win95-aus.cmd` | Reset everything to Windows defaults, disable SMB1 completely ("aus" = off)                      |
 | `checkliste.md` | Step-by-step checklist (German): note current state, switch on, back up data, switch off, verify |
 
 ## Configure
@@ -66,13 +66,13 @@ Don't start the scripts by right-clicking the `.cmd` file - that doesn't work re
 
 ## What `win95-aus.cmd` sets
 
-| Value | After reverting |
-|---|---|
-| `EnablePlainTextPassword` | 0 |
-| `AllowInsecureGuestAuth` | deleted |
-| `LmCompatibilityLevel` | deleted |
-| SMB1 (client and server) | disabled |
+| Value                     | After reverting |
+| ------------------------- | --------------- |
+| `EnablePlainTextPassword` | 0               |
+| `AllowInsecureGuestAuth`  | deleted         |
+| `LmCompatibilityLevel`    | deleted         |
+| SMB1 (client and server)  | disabled        |
 
 ## License
 
-[add license, e.g. MIT]
+MIT
