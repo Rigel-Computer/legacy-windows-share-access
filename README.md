@@ -1,40 +1,43 @@
 # legacy-windows-share-access
 
-Zugriff von Windows 10/11 auf Netzwerkfreigaben alter Windows-Versionen - Skripte zum Ein- und Ausschalten plus Checkliste.
+🇩🇪 [Deutsche Version](README_DE.md)
 
-Begleitmaterial zum Medium-Artikel **„Auf ältere Windows-Versionen im Netzwerk zugreifen: So geht's"**:
-https://medium.com/rigel-computer-com/auf-%C3%A4ltere-windows-versionen-im-netzwerk-zugreifen-so-gehts-3b3ac18edc28?sharedUserId=rigel-computer
+Access network shares on legacy Windows versions from Windows 10/11 - scripts to switch access on and off, plus a checklist.
 
-## Worum es geht
+Companion material to the (German) Medium article **„Alte Windows-Versionen im Netzwerk erreichen: So geht's"**: [link to article]
 
-Windows 10 und 11 haben abgeschaltet, was alte Windows-Versionen für Netzwerkfreigaben brauchen: SMB1, Klartext-Passwörter und die alte LM-Anmeldung. Die Skripte schalten das für die Dauer des Zugriffs wieder ein und danach zurück auf den Windows-Standard.
+## What this is about
 
-**Getestet:** Windows 10 → Windows 95.
-**Ungeprüft:** alle anderen Kombinationen, insbesondere Windows 11 24H2. Details im Artikel, Abschnitt „Ungeprüft".
+Windows 10 and 11 have switched off what legacy Windows versions need for network shares: SMB1, plaintext passwords and the old LM authentication. The scripts turn these back on for the duration of the access and afterwards reset everything to the Windows defaults.
 
-## ⚠️ Vorher lesen
+**Tested:** Windows 10 → Windows 95.
+**Untested:** all other combinations, especially Windows 11 24H2. See the "Ungeprüft" (untested) section of the article for details.
 
-Die Skripte ändern das eigene System:
+> **Note:** The scripts' on-screen messages and the checklist are in German. The commands themselves work on any Windows language version.
 
-- Das Windows-Feature „SMB 1.0/CIFS-Client" wird aktiviert.
-- Drei Registry-Werte unter `HKEY_LOCAL_MACHINE` werden gesetzt.
-- Ein- und Ausschalten erfordern jeweils einen Neustart.
+## ⚠️ Read this first
 
-Solange der Zugang aktiv ist, ist der Rechner weniger gut geschützt. `win95-aus.cmd` setzt die Werte fest auf den Windows-Standard - wer vorher eigene Werte gesetzt hatte, muss sie danach selbst wieder eintragen. **Empfehlung:** einen Zweitrechner verwenden, vorher den Ist-Zustand notieren (siehe Checkliste), nach der Arbeit vollständig zurückbauen.
+The scripts change your own system:
 
-Nutzung auf eigenes Risiko.
+- The Windows feature "SMB 1.0/CIFS Client" is enabled.
+- Three registry values under `HKEY_LOCAL_MACHINE` are set.
+- Switching on and off each requires a reboot.
 
-## Dateien
+While access is enabled, the computer is less well protected. `win95-aus.cmd` resets the values to the fixed Windows defaults - if you had custom values there before, you have to restore them yourself. **Recommendation:** use a secondary computer, write down the current state first (see checklist), and fully revert afterwards.
 
-| Datei           | Zweck                                                                                             |
-| --------------- | ------------------------------------------------------------------------------------------------- |
-| `win95-an.cmd`  | SMB1-Client aktivieren, Registry-Werte setzen, Freigabe verbinden                                 |
-| `win95-aus.cmd` | Alles zurück auf Windows-Standard, SMB1 komplett aus                                              |
-| `checkliste.md` | Ablauf zum Abhaken: Ist-Zustand notieren, einschalten, Daten sichern, ausschalten, Rückbau prüfen |
+Use at your own risk.
 
-## Anpassen
+## Files
 
-Oben in `win95-an.cmd` die eigenen Werte eintragen:
+| File | Purpose |
+|---|---|
+| `win95-an.cmd` | Enable SMB1 client, set registry values, connect the share ("an" = on) |
+| `win95-aus.cmd` | Reset everything to Windows defaults, disable SMB1 completely ("aus" = off) |
+| `checkliste.md` | Step-by-step checklist (German): note current state, switch on, back up data, switch off, verify |
+
+## Configure
+
+Enter your own values at the top of `win95-an.cmd`:
 
 ```cmd
 set "W95IP=192.168.178.25"
@@ -42,32 +45,34 @@ set "W95SHARE=C"
 set "LW=X:"
 ```
 
-Ist der Laufwerksbuchstabe schon belegt (Systemfehler 1202), in **beiden** Skripten `set "LW=X:"` ändern.
+If the drive letter is already in use (system error 1202), change `set "LW=X:"` in **both** scripts.
 
-## Benutzung
+## Usage
 
-Nicht per Rechtsklick auf die `.cmd`-Datei starten - das läuft nicht zuverlässig. Stattdessen:
+Don't start the scripts by right-clicking the `.cmd` file - that doesn't work reliably. Instead:
 
-1. Eingabeaufforderung per Rechtsklick „Als Administrator ausführen" öffnen.
-2. In den Ordner mit den Skripten wechseln und `win95-an.cmd` aufrufen:
+1. Open Command Prompt via right-click → "Run as administrator".
+2. Change to the folder with the scripts and run `win95-an.cmd`:
    ```cmd
    cd /d C:\Tools\Win95
    win95-an.cmd
    ```
-3. Neustart bestätigen.
-4. Nach dem Neustart wieder eine Admin-Eingabeaufforderung öffnen und `win95-an.cmd` **noch einmal** aufrufen. Die Freigabe öffnet sich direkt im Explorer.
-5. Daten sichern.
-6. `win95-aus.cmd` in einer Admin-Eingabeaufforderung aufrufen, Neustart bestätigen.
+3. Confirm the reboot.
+4. After the reboot, open an administrator Command Prompt again and run `win95-an.cmd` **once more**. The share opens directly in File Explorer.
+5. Back up your data.
+6. Run `win95-aus.cmd` in an administrator Command Prompt and confirm the reboot.
 
-**Hinweis:** Der Laufwerksbuchstabe erscheint im normalen Explorer nicht - das Admin-Fenster verbindet ihn nur für sich selbst. Einfach das Explorer-Fenster benutzen, das sich mit `\\IP\Freigabe` öffnet.
+**Note:** The drive letter does not show up in the normal File Explorer - the administrator window maps it only for itself. Just use the Explorer window that opens with `\\IP\share`.
 
-## Was `win95-aus.cmd` setzt
+## What `win95-aus.cmd` sets
 
-| Wert                      | Nach dem Rückbau |
-| ------------------------- | ---------------- |
-| `EnablePlainTextPassword` | 0                |
-| `AllowInsecureGuestAuth`  | gelöscht         |
-| `LmCompatibilityLevel`    | gelöscht         |
-| SMB1 (Client und Server)  | deaktiviert      |
+| Value | After reverting |
+|---|---|
+| `EnablePlainTextPassword` | 0 |
+| `AllowInsecureGuestAuth` | deleted |
+| `LmCompatibilityLevel` | deleted |
+| SMB1 (client and server) | disabled |
 
-## Lizenz
+## License
+
+[add license, e.g. MIT]
